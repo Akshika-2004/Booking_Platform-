@@ -38,6 +38,31 @@ describe('ServicesService', () => {
     expect(result).toEqual({ id: '1', ...dto });
   });
 
+  it('returns paginated services with next/previous page metadata', async () => {
+    const mockQb = {
+      where: jest.fn().mockReturnThis(),
+      orWhere: jest.fn().mockReturnThis(),
+      orderBy: jest.fn().mockReturnThis(),
+      skip: jest.fn().mockReturnThis(),
+      take: jest.fn().mockReturnThis(),
+      getManyAndCount: jest.fn().mockResolvedValue([[{ id: 's1' }], 25]),
+    };
+    repo.createQueryBuilder.mockReturnValue(mockQb);
+
+    const result = await service.findAll({ page: 2, limit: 10 } as any);
+
+    expect(result.meta).toEqual({
+      total: 25,
+      page: 2,
+      limit: 10,
+      totalPages: 3,
+      hasNextPage: true,
+      hasPreviousPage: true,
+      nextPage: 3,
+      previousPage: 1,
+    });
+  });
+
   it('throws NotFoundException when a service does not exist', async () => {
     repo.findOne.mockResolvedValue(null);
     await expect(service.findOne('missing')).rejects.toThrow(

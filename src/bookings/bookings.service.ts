@@ -10,6 +10,7 @@ import { Booking, BookingStatus } from './entities/booking.entity';
 import { Service } from '../services/entities/service.entity';
 import { CreateBookingDto, UpdateBookingStatusDto } from './dto/booking.dto';
 import { BookingQueryDto } from './dto/booking-query.dto';
+import { buildPaginationMeta } from '../common/dto/pagination-meta.util';
 
 // Terminal states from which a booking can no longer transition.
 const TERMINAL_STATUSES = [BookingStatus.CANCELLED, BookingStatus.COMPLETED];
@@ -85,12 +86,7 @@ export class BookingsService {
 
     return {
       data,
-      meta: {
-        total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
-      },
+      meta: buildPaginationMeta(total, page, limit),
     };
   }
 

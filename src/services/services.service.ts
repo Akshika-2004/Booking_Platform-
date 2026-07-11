@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { Service } from './entities/service.entity';
 import { CreateServiceDto, UpdateServiceDto } from './dto/service.dto';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
+import { buildPaginationMeta } from '../common/dto/pagination-meta.util';
 
 @Injectable()
 export class ServicesService {
@@ -39,12 +40,7 @@ export class ServicesService {
 
     return {
       data,
-      meta: {
-        total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
-      },
+      meta: buildPaginationMeta(total, page, limit),
     };
   }
 
