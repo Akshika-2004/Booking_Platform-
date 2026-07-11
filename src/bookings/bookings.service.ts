@@ -29,9 +29,7 @@ export class BookingsService {
       where: { id: dto.serviceId },
     });
     if (!service) {
-      throw new NotFoundException(
-        `Service with id ${dto.serviceId} not found`,
-      );
+      throw new NotFoundException(`Service with id ${dto.serviceId} not found`);
     }
 
     // Rule: booking dates cannot be in the past.
@@ -126,10 +124,7 @@ export class BookingsService {
     }
   }
 
-  private assertValidTransition(
-    current: BookingStatus,
-    next: BookingStatus,
-  ) {
+  private assertValidTransition(current: BookingStatus, next: BookingStatus) {
     if (current === next) {
       return;
     }

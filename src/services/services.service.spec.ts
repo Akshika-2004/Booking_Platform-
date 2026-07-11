@@ -40,9 +40,7 @@ describe('ServicesService', () => {
 
   it('throws NotFoundException when a service does not exist', async () => {
     repo.findOne.mockResolvedValue(null);
-    await expect(service.findOne('missing')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(service.findOne('missing')).rejects.toThrow(NotFoundException);
   });
 
   it('returns a service when found', async () => {

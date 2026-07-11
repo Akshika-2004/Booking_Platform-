@@ -16,7 +16,9 @@ import { BookingsModule } from './bookings/bookings.module';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) =>
-        configService.get<TypeOrmModuleOptions>('database') as TypeOrmModuleOptions,
+        configService.get<TypeOrmModuleOptions>(
+          'database',
+        ) as TypeOrmModuleOptions,
     }),
     AuthModule,
     UsersModule,

@@ -14,7 +14,10 @@ export class CreateServiceDto {
   @MinLength(2)
   title: string;
 
-  @ApiProperty({ example: 'A full haircut and styling session', required: false })
+  @ApiProperty({
+    example: 'A full haircut and styling session',
+    required: false,
+  })
   @IsOptional()
   @IsString()
   description?: string;
