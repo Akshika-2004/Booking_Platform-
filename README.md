@@ -142,9 +142,12 @@ npm run test
 
 # Unit tests with coverage
 npm run test:cov
+
+# End-to-end tests
+npm run test:e2e
 ```
 
-Unit tests cover the service layer for auth, services, and bookings — including all the business rules (past-date rejection, duplicate-slot rejection, status-transition enforcement).
+Unit tests cover the service layer for auth, services, and bookings — including all the business rules (past-date rejection, duplicate-slot rejection, status-transition enforcement). The project also includes end-to-end tests covering the core HTTP flows for authentication, service management, booking creation, duplicate-slot rejection, and booking cancellation/status enforcement.
 
 ## API Documentation
 
@@ -198,5 +201,4 @@ GET /api/docs
 - Role-based access control (e.g. distinguishing staff roles)
 - Rate limiting on the public booking-creation endpoint to prevent abuse
 - Postman collection export alongside the Swagger docs
-- E2E tests covering full HTTP request/response cycles, in addition to the existing unit tests
 - Soft deletes for services with existing bookings, instead of hard deletes
