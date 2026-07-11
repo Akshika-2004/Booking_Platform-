@@ -78,8 +78,10 @@ All configuration lives in `.env` (see `.env.example`):
 | `DB_PASSWORD`     | Postgres password                                      | `postgres`                        |
 | `DB_DATABASE`     | Postgres database name                                 | `booking_platform`                |
 | `DB_SQLITE_PATH`  | SQLite file path (used when `DB_TYPE=sqlite`)          | `db/booking-platform.sqlite`      |
-| `JWT_SECRET`      | Secret used to sign JWTs                                | *(change in production)*          |
-| `JWT_EXPIRES_IN`  | JWT expiry                                              | `1d`                               |
+| `JWT_SECRET`      | Secret used to sign access JWTs                         | *(change in production)*          |
+| `JWT_EXPIRES_IN`  | Access JWT expiry                                       | `1d`                               |
+| `JWT_REFRESH_SECRET` | Secret used to sign refresh tokens                   | *(change in production)*          |
+| `JWT_REFRESH_EXPIRES_IN` | Refresh token expiry                            | `7d`                               |
 
 ## Database Setup
 
@@ -161,7 +163,9 @@ GET /api/docs
 
 **Auth**
 - `POST /auth/register` — create an account
-- `POST /auth/login` — get a JWT access token
+- `POST /auth/login` — get an access token + refresh token
+- `POST /auth/refresh` — rotate and get a new access token + refresh token
+- `POST /auth/logout` — revoke refresh token (logout)
 
 **Services** *(all require a Bearer token)*
 - `POST /services` — create a service
@@ -193,11 +197,11 @@ GET /api/docs
 - **Service management scope:** "Get All Services" and "Get Service by ID" are listed under the block that says *"Authenticated users should be able to..."*, so all five service endpoints require a JWT, rather than making reads public.
 - **Duplicate-slot detection:** A cancelled booking at a given service/date/time no longer blocks that slot — cancelling frees it up for a new booking.
 - **UUIDs:** All entity primary keys are UUIDs rather than auto-incrementing integers, for safer public exposure (especially given `bookings` are creatable without auth).
-- **Pagination:** All list endpoints (`GET /services`, `GET /bookings`) return `{ data, meta: { total, page, limit, totalPages } }`, defaulting to `page=1`, `limit=10`.
+- **Pagination:** All list endpoints (`GET /services`, `GET /bookings`) return `{ data, meta: { total, page, limit, totalPages, hasNextPage, hasPreviousPage, nextPage, previousPage } }`, defaulting to `page=1`, `limit=10`.
 
 ## Future Improvements
 
-- Refresh tokens and token revocation
+- Multi-device refresh session management (per-device refresh tokens)
 - Role-based access control (e.g. distinguishing staff roles)
 - Rate limiting on the public booking-creation endpoint to prevent abuse
 - Postman collection export alongside the Swagger docs

@@ -20,6 +20,10 @@ export class User {
   password: string;
 
   @Column({ nullable: true })
+  @Exclude()
+  refreshTokenHash: string | null;
+
+  @Column({ nullable: true })
   name: string;
 
   @CreateDateColumn()

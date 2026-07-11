@@ -201,6 +201,33 @@ describe('BookingsService', () => {
     });
   });
 
+  describe('findAll', () => {
+    it('returns paginated bookings with next/previous page metadata', async () => {
+      const mockQb = {
+        leftJoinAndSelect: jest.fn().mockReturnThis(),
+        andWhere: jest.fn().mockReturnThis(),
+        orderBy: jest.fn().mockReturnThis(),
+        skip: jest.fn().mockReturnThis(),
+        take: jest.fn().mockReturnThis(),
+        getManyAndCount: jest.fn().mockResolvedValue([[{ id: 'b1' }], 15]),
+      };
+      bookingRepo.createQueryBuilder!.mockReturnValue(mockQb as any);
+
+      const result = await service.findAll({ page: 1, limit: 10 });
+
+      expect(result.meta).toEqual({
+        total: 15,
+        page: 1,
+        limit: 10,
+        totalPages: 2,
+        hasNextPage: true,
+        hasPreviousPage: false,
+        nextPage: 2,
+        previousPage: null,
+      });
+    });
+  });
+
   describe('cancel', () => {
     it('cancels a PENDING booking', async () => {
       const booking = { id: 'b1', status: BookingStatus.PENDING };
